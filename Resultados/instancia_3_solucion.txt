@@ -1,0 +1,150 @@
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final: 14.000
+Mediana:  0.500 (Opinion 2)
+
+Distribucion Inicial: [20, 15, 15]
+Distribucion Final:   [20, 15, 15]
+
+Costo Total Usado:   0.00 /  50.00
+Movimientos Totales: 0 / 20.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0,0
+0,0,0
+0,0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0,0
+0,0,0
+0,0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0,0
+0,0,0
+0,0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+14.0
+1
+0,0,0
+0,0,0
+0,0,0
+2
+0,0,0
+0,0,0
+0,0,0
+3
+0,0,0
+0,0,0
+0,0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final: 13.600
+Mediana:  0.500 (Opinion 2)
+
+Distribucion Inicial: [20, 15, 15]
+Distribucion Final:   [19, 16, 15]
+
+Costo Total Usado:   2.00 /  50.00
+Movimientos Totales: 1 / 20.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0,0
+0,0,0
+0,0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0,0
+0,0,0
+0,0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,1,0
+0,0,0
+0,0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+13.6
+1
+0,0,0
+0,0,0
+0,0,0
+2
+0,0,0
+0,0,0
+0,0,0
+3
+0,1,0
+0,0,0
+0,0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final: 13.200
+Mediana:  0.500 (Opinion 2)
+
+Distribucion Inicial: [20, 15, 15]
+Distribucion Final:   [18, 17, 15]
+
+Costo Total Usado:   4.00 /  50.00
+Movimientos Totales: 2 / 20.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0,0
+0,0,0
+0,0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0,0
+0,0,0
+0,0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,2,0
+0,0,0
+0,0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+13.2
+1
+0,0,0
+0,0,0
+0,0,0
+2
+0,0,0
+0,0,0
+0,0,0
+3
+0,2,0
+0,0,0
+0,0,0
+----------

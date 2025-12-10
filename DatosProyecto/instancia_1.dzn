@@ -1,0 +1,13 @@
+% Archivo generado automáticamente por MinPol Interface
+
+n = 15;
+m = 2;
+p = [8, 7];
+v = [0.1, 0.9];
+
+% Matriz de resistencias s[opinión, nivel_resistencia]
+s = [|3, 3, 2|
+     2, 3, 2|];
+
+ct = 30;
+maxMovs = 10;

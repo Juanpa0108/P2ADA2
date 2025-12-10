@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinPol - Minimización de Polarización</title>
+    <style>
+        /* Barra de progreso */
+.progress-container {
+    display: none;
+    margin: 20px 0;
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 30px;
+    background: #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+    background-size: 200% 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+    animation: shimmer 2s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.progress-text {
+    margin-top: 10px;
+    text-align: center;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.progress-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(102, 126, 234, 0.3);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            font-family: 'Courier New', monospace;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .results {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .results h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .matrix-display {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .error-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 150px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 MinPol</h1>
+            <p>Sistema de Minimización de Polarización en Poblaciones</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Análisis de Algoritmos II - 2025</p>
+        </div>
+
+        <div class="content">
+            <!-- Sección de Entrada -->
+            <div class="section">
+                <h2>📊 Configuración de Entrada</h2>
+                
+                <div class="file-input-wrapper">
+                    <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                        📂 Cargar Archivo .txt
+                    </button>
+                    <input type="file" id="fileInput" accept=".txt" onchange="loadFile(this)">
+                </div>
+
+                <div class="input-group">
+                    <label>O ingrese los datos manualmente:</label>
+                    <textarea id="inputData" placeholder="10
+3
+3,3,4
+0.297,0.673,0.809
+1,2,0
+0,3,0
+2,1,1
+25
+5"></textarea>
+                </div>
+
+                <button class="btn" onclick="parseInput()">✓ Cargar Datos</button>
+                <button class="btn btn-success" onclick="generateDZN()">⚙️ Generar DatosProyecto.dzn</button>
+            </div>
+
+            <!-- Sección de Visualización de Datos -->
+            <div class="section" id="dataVisualization" style="display:none;">
+                <h2>📋 Datos Cargados</h2>
+                <div class="stats" id="statsContainer"></div>
+                <div id="dataDisplay"></div>
+            </div>
+
+            <!-- Sección de Ejecución -->
+            <div class="section">
+                <h2>▶️ Ejecución del Modelo</h2>
+
+                <button class="btn" id="btnEjecutar" onclick="ejecutarMiniZinc()">
+        🚀 Ejecutar MiniZinc Directamente
+    </button>
+
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="progressBar">
+                <span id="progressPercentage">0%</span>
+            </div>
+        </div>
+        <div class="progress-text" id="progressText">
+            <span class="progress-spinner"></span>
+            Inicializando...
+        </div>
+    </div>
+            
+
+                <div class="input-group">
+                    <label>Resultados</label>
+                    <textarea id="outputData" placeholder="Resultados"></textarea>
+                </div>
+            </div>
+
+            <!-- Sección de Resultados -->
+            <div class="section" id="resultsSection" style="display:none;">
+                <h2>✅ Resultados</h2>
+                <div id="resultsDisplay"></div>
+            </div>
+
+            <!-- Información -->
+            <div class="section">
+                <h2>ℹ️ Información del Proyecto</h2>
+                <div class="info-box">
+                    <strong>Fórmula de Polarización:</strong><br>
+                    Pol(p, v) = Σ p<sub>i</sub> |v<sub>i</sub> - mediana(p,v)|
+                </div>
+                <div class="info-box">
+                    <strong>Costo de Movimiento:</strong><br>
+                    Costo = x · |i - j| · s<br>
+                    donde s = 1 (resistencia baja), 1.5 (media), o 2 (alta)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentData = {};
+
+        function loadFile(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('inputData').value = e.target.result;
+                    parseInput();
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function parseInput() {
+            try {
+                const input = document.getElementById('inputData').value.trim();
+                const lines = input.split('\n').map(l => l.trim());
+                
+                currentData = {
+                    n: parseInt(lines[0]),
+                    m: parseInt(lines[1]),
+                    p: lines[2].split(',').map(x => parseInt(x.trim())),
+                    v: lines[3].split(',').map(x => parseFloat(x.trim())),
+                    s: [],
+                    ct: parseFloat(lines[4 + parseInt(lines[1])]),
+                    maxMovs: parseFloat(lines[5 + parseInt(lines[1])])
+                };
+
+                // Parse resistance matrix
+                for (let i = 0; i < currentData.m; i++) {
+                    currentData.s.push(lines[4 + i].split(',').map(x => parseInt(x.trim())));
+                }
+
+                displayData();
+                document.getElementById('dataVisualization').style.display = 'block';
+            } catch (error) {
+                alert('Error al parsear los datos: ' + error.message);
+            }
+        }
+
+        function displayData() {
+            // Stats
+            const statsHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${currentData.n}</div>
+                    <div class="stat-label">Personas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${currentData.m}</div>
+                    <div class="stat-label">Opiniones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${currentData.ct}</div>
+                    <div class="stat-label">Costo Máx</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${currentData.maxMovs}</div>
+                    <div class="stat-label">Movs Máx</div>
+                </div>
+            `;
+            document.getElementById('statsContainer').innerHTML = statsHTML;
+
+            // Detailed display
+            let html = '<h3>Distribución Inicial</h3>';
+            html += '<table><tr><th>Opinión</th><th>Personas</th><th>Valor</th><th>Resistencia Baja</th><th>Resistencia Media</th><th>Resistencia Alta</th></tr>';
+            
+            for (let i = 0; i < currentData.m; i++) {
+                html += `<tr>
+                    <td>Opinión ${i+1}</td>
+                    <td>${currentData.p[i]}</td>
+                    <td>${currentData.v[i].toFixed(3)}</td>
+                    <td>${currentData.s[i][0]}</td>
+                    <td>${currentData.s[i][1]}</td>
+                    <td>${currentData.s[i][2]}</td>
+                </tr>`;
+            }
+            html += '</table>';
+            
+            document.getElementById('dataDisplay').innerHTML = html;
+        }
+
+        function generateDZN() {
+    if (!currentData.n) {
+        alert('Primero cargue los datos');
+        return;
+    }
+
+    let dzn = `% Archivo generado automáticamente por MinPol Interface\n\n`;
+    dzn += `n = ${currentData.n};\n`;
+    dzn += `m = ${currentData.m};\n`;
+    dzn += `p = [${currentData.p.join(', ')}];\n`;
+    dzn += `v = [${currentData.v.join(', ')}];\n\n`;
+    dzn += `% Matriz de resistencias s[opinión, nivel_resistencia]\n`;
+    dzn += `s = [`;
+    
+    for (let i = 0; i < currentData.m; i++) {
+        if (i === 0) {
+            // Primera fila: con | al inicio
+            dzn += `|${currentData.s[i].join(', ')}`;
+        } else {
+            // Resto de filas: SIN | al inicio
+            dzn += `\n     ${currentData.s[i].join(', ')}`;
+        }
+        dzn += '|';
+    }
+    dzn += `];\n\n`;
+    dzn += `ct = ${currentData.ct};\n`;
+    dzn += `maxMovs = ${currentData.maxMovs};\n`;
+
+    // Download file
+    const blob = new Blob([dzn], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'DatosProyecto.dzn';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    alert('✅ Archivo DatosProyecto.dzn generado y descargado!');
+}
+
+async function ejecutarMiniZinc() {
+    if (!currentData.n) {
+        alert('❌ Primero cargue los datos');
+        return;
+    }
+
+    // Generar contenido .dzn
+    let dzn = `n = ${currentData.n};\n`;
+    dzn += `m = ${currentData.m};\n`;
+    dzn += `p = [${currentData.p.join(', ')}];\n`;
+    dzn += `v = [${currentData.v.join(', ')}];\n\n`;
+    dzn += `s = [`;
+    for (let i = 0; i < currentData.m; i++) {
+        if (i === 0) {
+            dzn += `|${currentData.s[i].join(', ')}|`;
+        } else {
+            dzn += `\n     ${currentData.s[i].join(', ')}|`;
+        }
+    }
+    dzn += `];\n\n`;
+    dzn += `ct = ${currentData.ct};\n`;
+    dzn += `maxMovs = ${currentData.maxMovs};\n`;
+
+    // Referencias a elementos
+    const btn = document.getElementById('btnEjecutar');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercentage = document.getElementById('progressPercentage');
+    const progressText = document.getElementById('progressText');
+
+    // Deshabilitar botón y mostrar progreso
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    progressContainer.style.display = 'block';
+
+    // Función para simular progreso
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+        if (progress < 90) {
+            // Progreso más rápido al inicio, luego más lento
+            if (progress < 30) progress += 5;
+            else if (progress < 60) progress += 2;
+            else progress += 0.5;
+            
+            progressBar.style.width = progress + '%';
+            progressPercentage.textContent = Math.floor(progress) + '%';
+        }
+    }, 200);
+
+    // Mensajes rotativos
+    const messages = [
+        '🔍 Analizando restricciones...',
+        '🌳 Construyendo árbol de búsqueda...',
+        '✂️ Podando ramas infactibles...',
+        '🎯 Buscando solución óptima...',
+        '📊 Calculando polarización...',
+        '🔄 Explorando espacio de soluciones...',
+        '⚡ Aplicando Branch & Bound...',
+        '🧮 Optimizando variables...'
+    ];
+    
+    let messageIndex = 0;
+    const messageInterval = setInterval(() => {
+        progressText.innerHTML = `<span class="progress-spinner"></span>${messages[messageIndex]}`;
+        messageIndex = (messageIndex + 1) % messages.length;
+    }, 2000);
+
+     const timeout = prompt('¿Tiempo límite en segundos? (30-300)', '60');
+    if (!timeout || timeout < 1) {
+        alert('Timeout inválido');
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:5000/ejecutar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                dzn_content: dzn,
+                timeout: parseInt(timeout)  // Agregar timeout
+            })
+        });
+
+        const result = await response.json();
+        const endTime = Date.now();
+
+        // Completar barra
+        clearInterval(progressInterval);
+        clearInterval(messageInterval);
+        progressBar.style.width = '100%';
+        progressPercentage.textContent = '100%';
+
+        if (result.success) {
+            progressBar.style.background = 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)';
+            
+            // Mostrar resultados
+            document.getElementById('outputData').value = result.output;
+            parseOutput();
+            
+            setTimeout(() => {
+                alert(`✅ Ejecución completada exitosamente`);
+            }, 500);
+        } else {
+            progressText.innerHTML = '❌ Error en la ejecución';
+            progressBar.style.background = 'linear-gradient(90deg, #f093fb 0%, #f5576c 100%)';
+            
+            alert('❌ Error: ' + result.error);
+            document.getElementById('outputData').value = result.error;
+        }
+    } catch (error) {
+        clearInterval(progressInterval);
+        clearInterval(messageInterval);
+        
+        progressBar.style.width = '100%';
+        progressBar.style.background = 'linear-gradient(90deg, #f093fb 0%, #f5576c 100%)';
+        progressText.innerHTML = '❌ Error de conexión';
+        progressPercentage.textContent = 'ERROR';
+        
+        alert('❌ Error de conexión: Asegúrate de que el servidor esté corriendo\n\nEjecuta en otra terminal: python server.py');
+        console.error(error);
+    } finally {
+        // Restaurar botón después de 2 segundos
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            progressContainer.style.display = 'none';
+            progressBar.style.width = '0%';
+            progressBar.style.background = 'linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%)';
+        }, 2000);
+    }
+}
+
+        function parseOutput() {
+            try {
+                const output = document.getElementById('outputData').value.trim();
+                
+                // This is a simplified parser - adjust based on actual MiniZinc output
+                const lines = output.split('\n');
+                let html = '<h3>Resultados de la Optimización</h3>';
+                
+                // Look for polarization value
+                const polLine = lines.find(l => l.includes('Polarización') || l.includes('polarizacion'));
+                if (polLine) {
+                    const polValue = polLine.match(/[\d.]+/);
+                    if (polValue) {
+                        html += `<div class="stat-card" style="width: 100%; margin: 20px 0;">
+                            <div class="stat-value">${parseFloat(polValue[0]).toFixed(3)}</div>
+                            <div class="stat-label">Polarización Final</div>
+                        </div>`;
+                    }
+                }
+
+                html += '<pre style="background: #f5f5f5; padding: 15px; border-radius: 8px; overflow-x: auto;">';
+                html += output;
+                html += '</pre>';
+
+                document.getElementById('resultsDisplay').innerHTML = html;
+                document.getElementById('resultsSection').style.display = 'block';
+            } catch (error) {
+                alert('Error al parsear la salida: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

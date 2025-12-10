@@ -1,0 +1,353 @@
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  5.600
+Mediana:  0.100 (Opinion 1)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [8, 7]
+
+Costo Total Usado:   0.00 /  30.00
+Movimientos Totales: 0 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0
+0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+5.600000000000001
+1
+0,0
+0,0
+2
+0,0
+0,0
+3
+0,0
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  4.800
+Mediana:  0.100 (Opinion 1)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [9, 6]
+
+Costo Total Usado:   1.50 /  30.00
+Movimientos Totales: 1 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0
+1,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+4.800000000000001
+1
+0,0
+0,0
+2
+0,0
+1,0
+3
+0,0
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  4.000
+Mediana:  0.100 (Opinion 1)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [10, 5]
+
+Costo Total Usado:   3.00 /  30.00
+Movimientos Totales: 2 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0
+2,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+4.0
+1
+0,0
+0,0
+2
+0,0
+2,0
+3
+0,0
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  3.200
+Mediana:  0.100 (Opinion 1)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [11, 4]
+
+Costo Total Usado:   4.50 /  30.00
+Movimientos Totales: 3 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,0
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,0
+3,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+3.2
+1
+0,0
+0,0
+2
+0,0
+3,0
+3
+0,0
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  2.400
+Mediana:  0.900 (Opinion 2)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [3, 12]
+
+Costo Total Usado:   6.50 /  30.00
+Movimientos Totales: 5 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,2
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,3
+0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+2.4
+1
+0,2
+0,0
+2
+0,3
+0,0
+3
+0,0
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  1.600
+Mediana:  0.900 (Opinion 2)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [2, 13]
+
+Costo Total Usado:   7.50 /  30.00
+Movimientos Totales: 6 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,3
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,3
+0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,0
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+1.6
+1
+0,3
+0,0
+2
+0,3
+0,0
+3
+0,0
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  0.800
+Mediana:  0.900 (Opinion 2)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [1, 14]
+
+Costo Total Usado:   9.50 /  30.00
+Movimientos Totales: 7 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,3
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,3
+0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,1
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+0.8
+1
+0,3
+0,0
+2
+0,3
+0,0
+3
+0,1
+0,0
+----------
+===========================================
+RESULTADOS DE OPTIMIZACION - MinPol
+===========================================
+
+Polarizacion Final:  0.000
+Mediana:  0.900 (Opinion 2)
+
+Distribucion Inicial: [8, 7]
+Distribucion Final:   [0, 15]
+
+Costo Total Usado:  11.50 /  30.00
+Movimientos Totales: 8 / 10.0
+
+===========================================
+MATRICES DE MOVIMIENTOS
+===========================================
+
+--- Resistencia BAJA (k=1, factor=1.0) ---
+0,3
+0,0
+
+--- Resistencia MEDIA (k=2, factor=1.5) ---
+0,3
+0,0
+
+--- Resistencia ALTA (k=3, factor=2.0) ---
+0,2
+0,0
+
+===========================================
+FORMATO DE SALIDA PARA ARCHIVO .txt
+===========================================
+
+0.0
+1
+0,3
+0,0
+2
+0,3
+0,0
+3
+0,2
+0,0
+----------
+==========

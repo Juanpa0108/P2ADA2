@@ -1,0 +1,17 @@
+% Datos del ejemplo de la sección 2.4
+
+n = 10;
+m = 3;
+p = [3, 3, 4];
+v = [0.297, 0.673, 0.809];
+
+% Matriz de resistencias s[opinión, nivel_resistencia]
+% Fila 1: opinión 1 -> [baja, media, alta] = [1, 2, 0]
+% Fila 2: opinión 2 -> [baja, media, alta] = [0, 3, 0]
+% Fila 3: opinión 3 -> [baja, media, alta] = [2, 1, 1]
+s = [|1, 2, 0|
+     0, 3, 0|
+     2, 1, 1|];
+
+ct = 25.0;
+maxMovs = 5.0;
